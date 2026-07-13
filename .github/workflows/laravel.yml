@@ -26,14 +26,6 @@ jobs:
       - name: Install Composer Dependencies
         run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
-      - name: Laravel Optimize
-        run: |
-          php artisan config:clear
-          php artisan cache:clear
-          php artisan route:clear
-          php artisan view:clear
-          php artisan optimize
-
       - name: Deploy to senaprep.in VPS
         uses: appleboy/scp-action@master
         with:
