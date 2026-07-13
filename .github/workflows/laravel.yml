@@ -1,0 +1,88 @@
+name: Deploy Laravel Website to senaprep.in
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, bcmath, pdo, mysql, curl, tokenizer, xml, ctype, fileinfo
+          coverage: none
+
+      - name: Copy .env if Missing
+        run: php -r "file_exists('.env') || copy('.env.example', '.env');"
+
+      - name: Install Composer Dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Laravel Optimize
+        run: |
+          php artisan config:clear
+          php artisan cache:clear
+          php artisan route:clear
+          php artisan view:clear
+          php artisan optimize
+
+      - name: Deploy to senaprep.in VPS
+        uses: appleboy/scp-action@master
+        with:
+          host: 173.212.213.153
+          username: root
+          password: Boxinall@325
+          port: 22
+          source: "."
+          target: /home/senaprep.in/public_html
+          rm: false
+          overwrite: true
+          strip_components: 0
+          exclude: |
+            .git
+            .github
+            node_modules
+            tests
+            vendor/bin/*
+            storage/logs/*
+            storage/framework/cache/*
+            storage/framework/sessions/*
+            storage/framework/views/*
+            .env
+
+      - name: Run Laravel Commands on Server
+        uses: appleboy/ssh-action@master
+        with:
+          host: 173.212.213.153
+          username: root
+          password: Boxinall@325
+          port: 22
+          script: |
+            cd /home/senaprep.in/public_html
+
+            composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+            php artisan migrate --force
+
+            php artisan config:clear
+            php artisan cache:clear
+            php artisan route:clear
+            php artisan view:clear
+
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            chmod -R 775 storage bootstrap/cache
+
+            chown -R nobody:nobody /home/senaprep.in/public_html || true
+
+            systemctl restart lsws
