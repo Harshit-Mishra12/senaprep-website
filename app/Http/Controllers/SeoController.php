@@ -71,6 +71,70 @@ class SeoController extends Controller
             ];
         }
 
+        // NDA Content Silos & Articles
+        $silosConfig = require config_path('nda_silos.php');
+        foreach ($silosConfig['silos'] as $siloSlug => $siloData) {
+            // Silo Landing Page
+            $routes[] = [
+                'loc' => $baseUrl . '/' . $siloSlug,
+                'lastmod' => date('Y-m-d'),
+                'changefreq' => 'daily',
+                'priority' => '0.9'
+            ];
+
+            // Pillar Articles
+            if (!empty($siloData['pillars'])) {
+                foreach (array_keys($siloData['pillars']) as $pSlug) {
+                    $routes[] = [
+                        'loc' => $baseUrl . '/' . $siloSlug . '/' . $pSlug,
+                        'lastmod' => date('Y-m-d'),
+                        'changefreq' => 'weekly',
+                        'priority' => '0.8'
+                    ];
+                }
+            }
+
+            // Supporting Articles
+            if (!empty($siloData['supporting'])) {
+                foreach (array_keys($siloData['supporting']) as $sSlug) {
+                    $routes[] = [
+                        'loc' => $baseUrl . '/' . $siloSlug . '/' . $sSlug,
+                        'lastmod' => date('Y-m-d'),
+                        'changefreq' => 'weekly',
+                        'priority' => '0.8'
+                    ];
+                }
+            }
+        }
+
+        // NDA Question Bank Index
+        $routes[] = [
+            'loc' => $baseUrl . '/nda-question-bank',
+            'lastmod' => date('Y-m-d'),
+            'changefreq' => 'daily',
+            'priority' => '0.9'
+        ];
+
+        // NDA Question Bank Topics
+        try {
+            $dbTopics = \Illuminate\Support\Facades\DB::connection('senaprep_backend')
+                ->table('topic_materials')
+                ->where('is_live', 1)
+                ->where('status', '1')
+                ->select('id')
+                ->get();
+            foreach ($dbTopics as $topic) {
+                $routes[] = [
+                    'loc' => $baseUrl . '/nda-question-bank/' . $topic->id,
+                    'lastmod' => date('Y-m-d'),
+                    'changefreq' => 'weekly',
+                    'priority' => '0.7'
+                ];
+            }
+        } catch (\Exception $e) {
+            // Silence DB exception in sitemap generator
+        }
+
         $xml = '<?xml version="1.0" encoding="UTF-8"?>';
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
         foreach ($routes as $r) {

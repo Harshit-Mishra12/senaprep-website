@@ -12,7 +12,10 @@
         App\Helpers\SEOHelper::getArticleSchema(
             $paperTitle,
             $metaDescription,
-            url()->current()
+            url()->current(),
+            asset('assets/images/logo.png'),
+            'SenaPrep Defence Team',
+            '2026-07-01'
         )
     ];
 @endphp
@@ -35,6 +38,7 @@
         grid-template-columns: 1fr 320px;
         gap: 45px;
         align-items: start;
+        min-width: 0;
     }
     .article-main {
         background: var(--white);
@@ -42,6 +46,7 @@
         border-radius: 8px;
         border: 1px solid #edf2f7;
         box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        min-width: 0;
     }
     .article-header {
         border-bottom: 1px solid #edf2f7;
@@ -231,6 +236,10 @@
                     </div>
                 </div>
 
+                <div class="featured-image" style="margin-bottom: 25px; border-radius: 8px; overflow: hidden; max-height: 250px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <img src="{{ asset('assets/images/portfolio1.jpeg') }}" alt="{{ $paperTitle }} prep interface on SenaPrep App" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+
                 @if(isset($error))
                     <div style="background-color: #fffaf0; border-left: 4px solid var(--accent-gold); padding: 25px; border-radius: 6px; margin: 30px 0;">
                         <h4 style="color: #dd6b20; font-weight: 700; margin-bottom: 10px;">Notice: Paper Archive Status</h4>
@@ -287,7 +296,7 @@
                         <!-- High Conversion Paywall CTA -->
                         <div class="quiz-bottom-cta" style="background: linear-gradient(135deg, var(--primary-color) 0%, #112d4e 100%); color: var(--white); padding: clamp(20px, 5vw, 35px); border-radius: 12px; text-align: center; margin-top: 40px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);">
                             <span style="background-color: var(--accent-gold); color: var(--primary-color); font-weight: 800; font-size: 0.7rem; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; margin-bottom: 15px; display: inline-block;">Unlock Remaining Questions</span>
-                            <h3 style="color: var(--white); margin-bottom: 12px; font-size: 1.5rem; font-weight: 800;">Solve the Remaining {{ $subject === 'Mathematics' ? '115' : '145' }} Questions!</h3>
+                            <h2 style="color: var(--white); margin-bottom: 12px; font-size: 1.5rem; font-weight: 800; border: none; padding-bottom: 0;">Solve the Remaining {{ $subject === 'Mathematics' ? '115' : '145' }} Questions!</h2>
                             <p style="margin-bottom: 25px; color: #cbd5e0; font-size: 0.95rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">
                                 The full NDA {{ $year }} ({{ $exam }}) {{ $subject }} PYQ paper contains {{ $subject === 'Mathematics' ? '120' : '150' }} questions. Practice all of them with timers, performance analytics, and immediate explanations on the SenaPrep App.
                             </p>

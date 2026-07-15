@@ -620,3 +620,16 @@ footer {
         flex-direction: column;
     }
 }
+
+/* Responsive Grid Helper */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+@media (max-width: 991px) {
+    .split-grid {
+        grid-template-columns: 1fr;
+    }
+}

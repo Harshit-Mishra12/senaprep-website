@@ -11,7 +11,10 @@
         App\Helpers\SEOHelper::getArticleSchema(
             $article['title'],
             $article['meta_description'],
-            route('blog.show', $slug)
+            route('blog.show', $slug),
+            asset($article['image'] ?? 'assets/images/logo.png'),
+            $article['author'] ?? 'SenaPrep Defence Team',
+            $article['published_at'] ?? null
         )
     ];
 
@@ -38,6 +41,7 @@
         grid-template-columns: 1fr 320px;
         gap: 45px;
         align-items: start;
+        min-width: 0;
     }
     .article-main {
         background: var(--white);
@@ -45,6 +49,7 @@
         border-radius: 8px;
         border: 1px solid #edf2f7;
         box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        min-width: 0;
     }
     .article-header {
         border-bottom: 1px solid #edf2f7;
@@ -271,6 +276,12 @@
                         <span><i class="far fa-clock" style="margin-right: 5px;"></i> {{ $article['read_time'] }}</span>
                     </div>
                 </div>
+
+                @if(!empty($article['image']))
+                    <div class="article-featured-image" style="margin-bottom: 30px; border-radius: 8px; overflow: hidden; max-height: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                        <img src="{{ asset($article['image']) }}" alt="{{ $article['h1'] }} - Featured study guide image for SenaPrep UPSC NDA written exam preparation" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                @endif
 
                 <div class="article-body">
                     {!! $article['content_html'] !!}

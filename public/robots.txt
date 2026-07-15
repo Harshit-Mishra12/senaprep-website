@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
-
 Disallow: /api/
 Disallow: /vendor/
-Disallow: /storage/framework/
-Disallow: /bootstrap/cache/
 
 Sitemap: https://senaprep.in/sitemap.xml

@@ -54,6 +54,17 @@
     <!-- Pricing Section -->
     <section class="section-padding">
         <div class="container">
+            <div class="split-grid" style="margin-bottom: 50px;">
+                <div class="hero-text reveal">
+                    <h2>Select Your SenaPrep Premium Plan</h2>
+                    <p>Unlock thousands of expert-crafted NDA practice questions, comprehensive mock test series, and detailed step-by-step solved previous year papers (PYQs). Choose the membership plan that best fits your study schedule.</p>
+                    <p>Have questions before subscribing? Reach out to us via our <a href="{{ route('contact') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">contact page</a> or read about our mission on the <a href="{{ route('about') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">about page</a>.</p>
+                </div>
+                <div class="hero-image reveal" style="text-align: center;">
+                    <img src="{{ asset('assets/images/portfolio2.jpeg') }}" alt="SenaPrep Premium Mock Test Series features, performance analytics and practice questions list mockup" style="width: 100%; max-width: 450px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); object-fit: cover;">
+                </div>
+            </div>
+
             <div class="features-grid">
                 <!-- Sena Basic Plan -->
                 <div class="feature-card reveal text-center">
@@ -146,6 +157,15 @@
                         NDA exam pattern.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding" style="background-color: var(--primary-color); color: var(--white); text-align: center;">
+        <div class="container reveal">
+            <h2>Access Premium NDA Content on Your Mobile Device</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1.15rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">Practice chapter-wise tests, monitor progress, and learn anytime, anywhere. Install the SenaPrep app for free.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.senaprep" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg" style="font-weight: 700; padding: 12px 30px;"><i class="fab fa-google-play" style="margin-right: 8px;"></i> Install Free Android App</a>
         </div>
     </section>
 @endsection

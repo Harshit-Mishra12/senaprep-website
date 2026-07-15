@@ -12,17 +12,51 @@ class PyqController extends Controller
      */
     public function index()
     {
-        // Define lists for the landing page quick links
-        $quickLinks = [
-            ['year' => 2025, 'subject' => 'Mathematics', 'exam' => 'NDA 1', 'label' => 'NDA 1 2025 Mathematics Solved Paper'],
-            ['year' => 2025, 'subject' => 'General Ability', 'exam' => 'NDA 1', 'label' => 'NDA 1 2025 General Ability (GAT) Paper'],
-            ['year' => 2024, 'subject' => 'Mathematics', 'exam' => 'NDA 1', 'label' => 'NDA 1 2024 Mathematics Solved Paper'],
-            ['year' => 2024, 'subject' => 'General Ability', 'exam' => 'NDA 2', 'label' => 'NDA 2 2024 General Ability (GAT) Paper'],
-            ['year' => 2023, 'subject' => 'Mathematics', 'exam' => 'NDA 2', 'label' => 'NDA 2 2023 Mathematics Solved Paper'],
-            ['year' => 2022, 'subject' => 'General Ability', 'exam' => 'NDA 1', 'label' => 'NDA 1 2022 General Ability (GAT) Paper'],
-        ];
+        try {
+            $courses = DB::connection('senaprep_backend')
+                ->table('courses')
+                ->where('status', '1')
+                ->get();
 
-        return view('pyqs.index', compact('quickLinks'));
+            $chapters = DB::connection('senaprep_backend')
+                ->table('chapters')
+                ->where('is_live', 1)
+                ->orderBy('sort_order', 'asc')
+                ->get()
+                ->groupBy('course_id');
+
+            $topics = DB::connection('senaprep_backend')
+                ->table('topic_materials')
+                ->where('is_live', 1)
+                ->where('status', '1')
+                ->orderBy('id', 'asc')
+                ->get()
+                ->groupBy('batch_id'); // batch_id is chapter_id
+
+            // Let's pass $allSilos so we can render the left sidebar for resource hubs!
+            $silosConfig = require config_path('nda_silos.php');
+            $allSilos = $silosConfig['silos'];
+            $siloData = [
+                'title' => 'NDA Previous Year Questions (PYQs) Solved - Subject & Chapter-wise',
+                'meta_description' => 'Practice chapter-wise and topic-wise solved NDA previous year questions (PYQs) online. Access solved papers for Mathematics and General Ability Test (GAT).',
+                'h1' => 'NDA Previous Year Questions (PYQs)',
+                'keywords' => 'nda pyqs, nda previous year questions, nda topic wise pyqs, nda solved papers',
+                'name' => 'NDA PYQ',
+                'slug' => 'nda-pyq'
+            ];
+
+            $quickLinks = [
+                ['year' => 2025, 'subject' => 'Mathematics', 'exam' => 'NDA 1', 'label' => 'NDA 1 2025 Mathematics Solved Paper'],
+                ['year' => 2025, 'subject' => 'General Ability', 'exam' => 'NDA 1', 'label' => 'NDA 1 2025 General Ability (GAT) Paper'],
+                ['year' => 2024, 'subject' => 'Mathematics', 'exam' => 'NDA 1', 'label' => 'NDA 1 2024 Mathematics Solved Paper'],
+                ['year' => 2024, 'subject' => 'General Ability', 'exam' => 'NDA 2', 'label' => 'NDA 2 2024 General Ability (GAT) Paper'],
+                ['year' => 2023, 'subject' => 'Mathematics', 'exam' => 'NDA 2', 'label' => 'NDA 2 2023 Mathematics Solved Paper'],
+            ];
+
+            return view('pyqs.index', compact('courses', 'chapters', 'topics', 'quickLinks', 'allSilos', 'siloData'));
+        } catch (\Exception $e) {
+            abort(500, 'Database error: ' . $e->getMessage());
+        }
     }
 
     /**

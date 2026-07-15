@@ -8,6 +8,7 @@ use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\OpenGatewayController;
 use App\Http\Controllers\PyqController;
+use App\Http\Controllers\SiloController;
 
 // Open Gateway API routes (requiring no authentication)
 Route::prefix('api/open-gateway')->group(function () {
@@ -38,8 +39,24 @@ Route::get('/og-image', [SeoController::class, 'ogImage'])->name('og-image');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
+// NDA Question Bank Interactive Portal
+Route::get('/nda-question-bank', [SiloController::class, 'showQuestionBankIndex'])->name('qbank.index');
+Route::get('/nda-question-bank/{topicId}', [SiloController::class, 'showQuestionBankTopic'])
+    ->where('topicId', '[0-9]+')
+    ->name('qbank.topic');
+
+// NDA Content Silo Routing
+Route::get('/{silo}', [SiloController::class, 'showSiloLanding'])
+    ->where('silo', 'nda|nda-mock-test|nda-pyq|nda-question-bank|nda-study-material|nda-syllabus|nda-maths|nda-english|nda-gat|nda-physics|nda-chemistry|nda-biology|nda-history|nda-geography|nda-current-affairs|nda-books|nda-cutoff|nda-eligibility|nda-exam-pattern')
+    ->name('silo.landing');
+
+Route::get('/{silo}/{slug}', [SiloController::class, 'showSiloArticle'])
+    ->where('silo', 'nda|nda-mock-test|nda-pyq|nda-question-bank|nda-study-material|nda-syllabus|nda-maths|nda-english|nda-gat|nda-physics|nda-chemistry|nda-biology|nda-history|nda-geography|nda-current-affairs|nda-books|nda-cutoff|nda-eligibility|nda-exam-pattern')
+    ->name('silo.article');
+
 // NDA Exam Informational Resources
 Route::get('/{slug}', [ResourceController::class, 'show'])
     ->where('slug', 'nda-exam|nda-preparation-app|nda-exam-app|best-nda-app|nda-syllabus|nda-weightage|nda-exam-pattern|nda-cutoff|nda-eligibility|nda-selection-process|nda-salary|nda-books|nda-notes|nda-pyq|nda-mock-test|nda-current-affairs|nda-gk|nda-maths|nda-english|nda-physics|nda-chemistry|nda-biology|nda-history|nda-geography|nda-polity|nda-ssb|nda-medical-test')
     ->name('resources.show');
+
 
