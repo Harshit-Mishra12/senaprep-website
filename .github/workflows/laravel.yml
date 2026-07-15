@@ -64,6 +64,10 @@ jobs:
               cp .env.example .env
             fi
 
+            # Clear any cached config first to ensure artisan reads .env correctly
+            php artisan config:clear || true
+            php artisan cache:clear || true
+
             composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
             if ! grep -q "^APP_KEY=base64:" .env; then
@@ -72,10 +76,8 @@ jobs:
 
             php artisan migrate --force
 
-            php artisan config:clear
-            php artisan cache:clear
-            php artisan route:clear
-            php artisan view:clear
+            php artisan route:clear || true
+            php artisan view:clear || true
 
             php artisan seo:generate || true
 
@@ -85,6 +87,7 @@ jobs:
 
             chmod -R 775 storage bootstrap/cache
 
-            chown -R nobody:nobody /home/senaprep.in/public_html || true
+            # Set correct ownership to the cPanel account user and group
+            chown -R senap5329:nogroup /home/senaprep.in/public_html || true
 
             systemctl restart lsws
