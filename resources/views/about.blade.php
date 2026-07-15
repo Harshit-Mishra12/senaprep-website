@@ -8,7 +8,10 @@
         App\Helpers\SEOHelper::getArticleSchema(
             'About SenaPrep - Our Mission & Advantage',
             'SenaPrep is an NDA preparation platform developed by Boxinall Softech Pvt Ltd to help students prepare smarter and crack NDA exams efficiently.',
-            route('about')
+            route('about'),
+            asset('assets/images/logo.png'),
+            'SenaPrep Defence Team',
+            '2026-07-01'
         )
     ];
 @endphp
@@ -49,11 +52,15 @@
     <!-- Mission Section -->
     <section class="section-padding">
         <div class="container">
-            <div class="hero-content" style="grid-template-columns: 1fr; text-align: center;">
-                <div class="hero-text reveal" style="max-width: 800px; margin: 0 auto;">
+            <div class="split-grid">
+                <div class="hero-text reveal">
                     <h2>Our Mission</h2>
                     <p>SenaPrep is the best NDA preparation app and web platform, developed by Boxinall Softech Pvt Ltd to help students prepare smarter, practice mock tests, and crack NDA exams efficiently.</p>
                     <p>We understand the discipline, dedication, and determination required to join the National Defence Academy. Our platform combines technology with expert pedagogy to provide a structured learning path that goes beyond just books.</p>
+                    <p>Access our premium <a href="{{ route('plans') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">NDA Pricing Plans</a> or learn more about our exam coverage on the <a href="{{ route('home') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Home page</a>. For any guidance, feel free to <a href="{{ route('contact') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">contact our support team</a>.</p>
+                </div>
+                <div class="hero-image reveal" style="text-align: center;">
+                    <img src="{{ asset('assets/images/portfolio1.jpeg') }}" alt="SenaPrep NDA Preparation App Interface showing student success, mock test results, and defence exam training resources" style="width: 100%; max-width: 450px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); object-fit: cover;">
                 </div>
             </div>
         </div>
@@ -80,6 +87,15 @@
                     <p>Top-tier coaching shouldn't cost a fortune. We keep our plans affordable so that money never stops a dreamer.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding" style="background-color: var(--primary-color); color: var(--white); text-align: center;">
+        <div class="container reveal">
+            <h2>Accelerate Your NDA Preparation Today</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1.15rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">Join thousands of successful aspirants practicing daily on the SenaPrep App. Available free on Android.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.senaprep" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg" style="font-weight: 700; padding: 12px 30px;"><i class="fab fa-google-play" style="margin-right: 8px;"></i> Download Free App</a>
         </div>
     </section>
 @endsection

@@ -10,7 +10,10 @@
         App\Helpers\SEOHelper::getArticleSchema(
             $data['title'],
             $data['meta_description'],
-            route('resources.show', $slug)
+            route('resources.show', $slug),
+            asset('assets/images/logo.png'),
+            'SenaPrep Defence Team',
+            '2026-07-01'
         )
     ];
 
@@ -104,6 +107,12 @@
     .article-body li {
         margin-bottom: 8px;
     }
+    .resource-layout {
+        min-width: 0;
+    }
+    .resource-content {
+        min-width: 0;
+    }
     @media (max-width: 991px) {
         .resource-layout {
             grid-template-columns: 1fr !important;
@@ -112,6 +121,23 @@
             position: relative !important;
             top: 0 !important;
             margin-bottom: 30px;
+        }
+    }
+    @media (max-width: 768px) {
+        .resource-content {
+            padding: 25px 20px !important;
+        }
+        .resource-content h1 {
+            font-size: 1.8rem !important;
+        }
+        .article-body h2 {
+            font-size: 1.35rem !important;
+        }
+        .cta-banner {
+            padding: 30px 20px !important;
+        }
+        .cta-banner h2 {
+            font-size: 1.4rem !important;
         }
     }
 </style>
@@ -167,6 +193,10 @@
                     <span><i class="far fa-calendar-alt" style="margin-right: 5px;"></i> Updated: July 2026</span>
                     <span><i class="far fa-check-circle" style="margin-right: 5px;"></i> Verified Expert Study Material</span>
                 </div>
+
+                <div class="featured-image" style="margin-bottom: 25px; border-radius: 8px; overflow: hidden; max-height: 350px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <img src="{{ asset('assets/images/portfolio3.jpeg') }}" alt="{{ $data['h1'] }} Featured Study Guide - SenaPrep UPSC NDA Preparation Material" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
                 
                 <div class="article-body">
                     {!! $data['content_html'] !!}
@@ -186,7 +216,7 @@
                 
                 <!-- CTA Banner -->
                 <div class="cta-banner" style="background: linear-gradient(135deg, var(--primary-color) 0%, #1a365d 100%); color: var(--white); padding: 40px; border-radius: 8px; text-align: center; margin-top: 50px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
-                    <h3 style="color: var(--accent-gold); margin-bottom: 12px; font-size: 1.8rem; font-weight: 800;">Ace Your NDA Exam with SenaPrep</h3>
+                    <h2 style="color: var(--accent-gold); margin-bottom: 12px; font-size: 1.8rem; font-weight: 800; border: none; padding-bottom: 0;">Ace Your NDA Exam with SenaPrep</h2>
                     <p style="margin-bottom: 25px; color: #cbd5e0; font-size: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">Practice chapter-wise quizzes, study notes, access previous year papers and mock tests directly on your phone.</p>
                     <a href="https://play.google.com/store/apps/details?id=com.senaprep" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg" style="padding: 12px 30px; font-weight: 700;"><i class="fab fa-google-play" style="margin-right: 8px;"></i> Download Free Android App</a>
                 </div>

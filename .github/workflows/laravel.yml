@@ -60,7 +60,15 @@ jobs:
           script: |
             cd /home/senaprep.in/public_html
 
+            if [ ! -f .env ]; then
+              cp .env.example .env
+            fi
+
             composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+            if ! grep -q "^APP_KEY=base64:" .env; then
+              php artisan key:generate
+            fi
 
             php artisan migrate --force
 
@@ -68,6 +76,8 @@ jobs:
             php artisan cache:clear
             php artisan route:clear
             php artisan view:clear
+
+            php artisan seo:generate || true
 
             php artisan config:cache
             php artisan route:cache
