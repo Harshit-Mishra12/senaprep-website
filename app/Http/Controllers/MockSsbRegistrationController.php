@@ -13,6 +13,9 @@ class MockSsbRegistrationController extends Controller
     {
         $googleFormUrl = config('services.mock_ssb.google_form_url');
         
-        return view('mock-ssb.register', compact('googleFormUrl'));
+        $silosConfig = require config_path('nda_silos.php');
+        $allSilos = $silosConfig['silos'] ?? [];
+        
+        return view('mock-ssb.register', compact('googleFormUrl', 'allSilos'));
     }
 }
