@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'mock_ssb' => [
+        'google_form_url' => env('MOCK_SSB_GOOGLE_FORM_URL', 'https://docs.google.com/forms/d/e/1FAIpQLSfD_uR1o28d8Jb9P7S8U9X-t1E5Y9Wq6VwX9N8O7P6Q/viewform?embedded=true'),
+    ],
+
 ];
