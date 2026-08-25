@@ -27,17 +27,71 @@
 
 @section('content')
     <style>
-        .ssb-container {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 0 20px;
+        .silo-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            align-items: start;
+            min-width: 0;
+        }
+        .silo-content {
+            min-width: 0;
+        }
+        .silo-sidebar h3 {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 5px;
+            font-weight: 700;
+        }
+        .sidebar-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+        }
+        .sidebar-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-links li {
+            margin-bottom: 6px;
+        }
+        .sidebar-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-links a:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+            padding-left: 16px;
+        }
+        @media (max-width: 991px) {
+            .silo-layout {
+                grid-template-columns: 1fr;
+            }
+            .silo-sidebar {
+                position: relative !important;
+                top: 0 !important;
+                margin-bottom: 30px;
+            }
         }
         .ssb-back-link {
             display: inline-flex;
             align-items: center;
             color: var(--primary-color);
             font-weight: 600;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             text-decoration: none;
             font-size: 0.95rem;
             transition: var(--transition);
@@ -55,7 +109,7 @@
         }
         .ssb-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 25px;
         }
         .ssb-badge {
             display: inline-flex;
@@ -67,14 +121,14 @@
             font-size: 0.9rem;
             font-weight: 700;
             border: 1.5px solid var(--primary-color);
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             letter-spacing: 0.5px;
             box-shadow: var(--shadow-sm);
         }
         .ssb-title {
             font-size: 2.8rem;
             color: var(--primary-color);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             line-height: 1.2;
         }
         .ssb-subtitle {
@@ -83,36 +137,88 @@
             max-width: 600px;
             margin: 0 auto;
             line-height: 1.6;
+            margin-bottom: 15px;
         }
-        .ssb-info-card {
-            background-color: var(--primary-color);
-            color: var(--white);
+        .ssb-feature-section {
+            background: var(--white);
             border-radius: var(--border-radius);
-            padding: 30px;
-            margin-bottom: 40px;
             box-shadow: var(--shadow-md);
-            position: relative;
             overflow: hidden;
-            border-left: 5px solid var(--accent-gold);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 31, 63, 0.08);
         }
-        .ssb-info-card h3 {
-            color: var(--white);
-            font-size: 1.3rem;
-            margin-bottom: 10px;
+        .ssb-feature-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.3fr;
+            align-items: stretch;
+        }
+        .ssb-feature-image {
+            position: relative;
+            min-height: 250px;
+        }
+        .optimized-ssb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .ssb-feature-content {
+            padding: 30px 35px;
             display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .ssb-marketing-badge {
+            display: inline-flex;
             align-items: center;
+            background-color: rgba(255, 204, 0, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 204, 0, 0.5);
+            align-self: flex-start;
         }
-        .ssb-info-card h3 i {
-            color: var(--accent-gold);
-            margin-right: 10px;
+        .ssb-marketing-badge i {
+            margin-right: 6px;
+            color: #d4af37;
+        }
+        .ssb-feature-content h2 {
             font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            line-height: 1.3;
         }
-        .ssb-info-card p {
-            color: var(--white);
-            font-size: 1rem;
-            line-height: 1.6;
-            margin: 0;
-            opacity: 0.9;
+        .ssb-feature-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .ssb-feature-stats {
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding-top: 12px;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-num {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
         }
         .ssb-form-card {
             background: var(--white);
@@ -212,6 +318,19 @@
             .ssb-iframe-container {
                 height: 1050px;
             }
+            .ssb-feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .ssb-feature-image {
+                min-height: 200px;
+                height: 200px;
+            }
+            .optimized-ssb-img {
+                position: relative;
+            }
+            .ssb-feature-content {
+                padding: 20px 20px;
+            }
         }
         @media (max-width: 480px) {
             .ssb-title {
@@ -236,9 +355,30 @@
         }
     </style>
 
-    <section class="section-padding" style="background-color: var(--bg-light); margin-top: 70px;">
-        <div class="ssb-container">
-            <!-- Back Navigation -->
+    <section style="background-color: var(--bg-light); padding: 40px 0 60px 0; margin-top: 75px;">
+        <div class="container">
+            <div class="silo-layout">
+                <!-- Left Sidebar Directory -->
+                <aside class="silo-sidebar" style="position: sticky; top: 90px;">
+                    <div class="sidebar-card">
+                        <h3>NDA Resource Hubs</h3>
+                        <ul class="sidebar-links" style="max-height: 400px; overflow-y: auto; padding-right: 5px;">
+                            @if(isset($allSilos))
+                                @foreach($allSilos as $key => $siloItem)
+                                    <li>
+                                        <a href="{{ route('silo.landing', $key) }}">
+                                            {{ $siloItem['name'] }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            @endif
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <div class="silo-content">
+                    <!-- Back Navigation -->
             <a href="{{ route('home') }}" class="ssb-back-link">
                 <i class="fas fa-arrow-left"></i> Back to Home
             </a>
@@ -252,10 +392,30 @@
                 <p class="ssb-subtitle">Register your details to participate in the SenaPrep Mock SSB Interview program.</p>
             </div>
 
-            <!-- Info Card -->
-            <div class="ssb-info-card">
-                <h3><i class="fas fa-shield-alt"></i> Prepare yourself for the next stage</h3>
-                <p>Complete the registration form below. Our team will use these details to contact you regarding the Mock SSB Interview.</p>
+            <!-- Optimized Image & Premium Marketing Card -->
+            <div class="ssb-feature-section">
+                <div class="ssb-feature-grid">
+                    <div class="ssb-feature-image">
+                        <img src="{{ asset('assets/images/mock_interview_faculty.png') }}" alt="SenaPrep Mock SSB Interview with Faculty Panel" class="optimized-ssb-img">
+                    </div>
+                    <div class="ssb-feature-content">
+                        <div class="ssb-marketing-badge">
+                            <i class="fas fa-check-circle"></i> Join 1,000+ defence aspirants already registered
+                        </div>
+                        <h2>Get Assessed by Our Expert Panel</h2>
+                        <p>Prepare under the guidance of expert NDA faculty and experienced assessors. Fill out the form below to book your one-on-one Online Mock SSB Interview slot.</p>
+                        <div class="ssb-feature-stats">
+                            <div class="stat-item">
+                                <span class="stat-num">1,000+</span>
+                                <span class="stat-label">Students Registered</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num">100%</span>
+                                <span class="stat-label">Realistic Simulation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Form Card / Wrapper -->
@@ -305,6 +465,8 @@
                 <a href="{{ route('plans') }}" class="btn btn-outline" style="padding: 14px 40px; text-align: center;">
                     <i class="fas fa-tags" style="margin-right: 8px;"></i> Explore Plans
                 </a>
+            </div>
+                </div>
             </div>
         </div>
     </section>
