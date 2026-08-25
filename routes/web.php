@@ -9,6 +9,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\OpenGatewayController;
 use App\Http\Controllers\PyqController;
 use App\Http\Controllers\SiloController;
+use App\Http\Controllers\MockSsbRegistrationController;
 
 // Open Gateway API routes (requiring no authentication)
 Route::prefix('api/open-gateway')->group(function () {
@@ -27,6 +28,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/plans', [PageController::class, 'plans'])->name('plans');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/mock-ssb-registration', [MockSsbRegistrationController::class, 'index'])->name('mock-ssb.register');
 Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/terms', [PageController::class, 'terms'])->name('terms');
 
@@ -34,6 +36,7 @@ Route::get('/terms', [PageController::class, 'terms'])->name('terms');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/og-image', [SeoController::class, 'ogImage'])->name('og-image');
+Route::get('/app-ads.txt', [SeoController::class, 'appAds'])->name('app-ads');
 
 // Content Marketing Hub (Blog)
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

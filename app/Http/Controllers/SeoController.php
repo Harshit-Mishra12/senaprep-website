@@ -17,6 +17,16 @@ class SeoController extends Controller
     }
 
     /**
+     * Generate dynamic app-ads.txt.
+     */
+    public function appAds()
+    {
+        $content = "google.com, pub-8918613955120805, DIRECT, f08c47fec0942fa0\n";
+        @file_put_contents(public_path('app-ads.txt'), $content);
+        return response($content)->header('Content-Type', 'text/plain');
+    }
+
+    /**
      * Generate dynamic sitemap.xml.
      */
     public function sitemap()
