@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="100%" height="100%">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#001f3f"/>
+      <stop offset="100%" stop-color="#003366"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Device Outer Frame -->
+  <rect x="5" y="5" width="350" height="630" rx="32" fill="#0f172a" filter="url(#cardShadow)"/>
+  <rect x="12" y="12" width="336" height="616" rx="26" fill="#f8fafc"/>
+
+  <!-- Phone Status Bar -->
+  <path d="M 12 38 Q 12 12 38 12 L 322 12 Q 348 12 348 38 L 348 45 L 12 45 Z" fill="url(#headerGrad)"/>
+  <text x="30" y="32" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#ffffff">10:42</text>
+  <text x="315" y="32" font-family="FontAwesome, sans-serif" font-size="11" fill="#ffcc00">⚡ 99%</text>
+
+  <!-- App Bar Header -->
+  <rect x="12" y="45" width="336" height="60" fill="url(#headerGrad)"/>
+  <text x="30" y="80" font-family="-apple-system, Roboto, sans-serif" font-size="16" font-weight="800" fill="#ffffff">UPSC NDA Solved PYQs</text>
+  <rect x="235" y="62" width="95" height="26" rx="13" fill="rgba(255,204,0,0.2)"/>
+  <text x="282" y="79" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#ffcc00" text-anchor="middle">2015 - 2025</text>
+
+  <!-- Year Grid Pills -->
+  <g transform="translate(24, 120)">
+    <rect x="0" y="0" width="70" height="28" rx="14" fill="#001f3f"/>
+    <text x="35" y="18" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#ffcc00" text-anchor="middle">2026 NDA 1</text>
+
+    <rect x="78" y="0" width="70" height="28" rx="14" fill="#e2e8f0"/>
+    <text x="113" y="18" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">2025 NDA 2</text>
+
+    <rect x="156" y="0" width="70" height="28" rx="14" fill="#e2e8f0"/>
+    <text x="191" y="18" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">2025 NDA 1</text>
+
+    <rect x="234" y="0" width="78" height="28" rx="14" fill="#e2e8f0"/>
+    <text x="273" y="18" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">Archives</text>
+  </g>
+
+  <!-- PYQ Paper Cards -->
+  <!-- Card 1: GAT -->
+  <g transform="translate(24, 165)">
+    <rect x="0" y="0" width="312" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect x="14" y="14" width="40" height="40" rx="8" fill="rgba(0,31,63,0.08)"/>
+    <text x="34" y="40" font-family="-apple-system, Roboto, sans-serif" font-size="18" text-anchor="middle">📑</text>
+    
+    <text x="65" y="32" font-family="-apple-system, Roboto, sans-serif" font-size="14" font-weight="800" fill="#001f3f">2026 NDA 1: General Ability Test</text>
+    <text x="65" y="50" font-family="-apple-system, Roboto, sans-serif" font-size="11" fill="#64748b">150 Questions • 600 Marks • Official Key</text>
+
+    <rect x="65" y="74" width="105" height="28" rx="6" fill="#f1f5f9"/>
+    <text x="117" y="92" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">📥 PDF Solution</text>
+
+    <rect x="180" y="74" width="118" height="28" rx="6" fill="#001f3f"/>
+    <text x="239" y="92" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#ffcc00" text-anchor="middle">Attempt Test ▶</text>
+  </g>
+
+  <!-- Card 2: Maths -->
+  <g transform="translate(24, 300)">
+    <rect x="0" y="0" width="312" height="120" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" filter="url(#cardShadow)"/>
+    <rect x="14" y="14" width="40" height="40" rx="8" fill="rgba(0,31,63,0.08)"/>
+    <text x="34" y="40" font-family="-apple-system, Roboto, sans-serif" font-size="18" text-anchor="middle">📐</text>
+    
+    <text x="65" y="32" font-family="-apple-system, Roboto, sans-serif" font-size="14" font-weight="800" fill="#001f3f">2026 NDA 1: Mathematics Paper</text>
+    <text x="65" y="50" font-family="-apple-system, Roboto, sans-serif" font-size="11" fill="#64748b">120 Questions • 300 Marks • Step Logic</text>
+
+    <rect x="65" y="74" width="105" height="28" rx="6" fill="#f1f5f9"/>
+    <text x="117" y="92" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">📥 PDF Solution</text>
+
+    <rect x="180" y="74" width="118" height="28" rx="6" fill="#001f3f"/>
+    <text x="239" y="92" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#ffcc00" text-anchor="middle">Attempt Test ▶</text>
+  </g>
+
+  <!-- Bottom App Navigation Bar -->
+  <path d="M 12 550 L 348 550 L 348 600 Q 348 628 322 628 L 38 628 Q 12 628 12 600 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="180" cy="578" r="22" fill="#001f3f"/>
+  <text x="180" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="16" fill="#ffcc00" text-anchor="middle">📋</text>
+  <text x="60" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#64748b">Papers</text>
+  <text x="300" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#64748b">Saved</text>
+</svg>

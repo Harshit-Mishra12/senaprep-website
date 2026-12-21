@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="100%" height="100%">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#001f3f"/>
+      <stop offset="100%" stop-color="#003366"/>
+    </linearGradient>
+    <linearGradient id="goldBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffcc00"/>
+      <stop offset="100%" stop-color="#e6b800"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Device Outer Frame -->
+  <rect x="5" y="5" width="350" height="630" rx="32" fill="#0f172a" filter="url(#cardShadow)"/>
+  <rect x="12" y="12" width="336" height="616" rx="26" fill="#f8fafc"/>
+
+  <!-- Phone Status Bar -->
+  <path d="M 12 38 Q 12 12 38 12 L 322 12 Q 348 12 348 38 L 348 45 L 12 45 Z" fill="url(#headerGrad)"/>
+  <text x="30" y="32" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#ffffff">09:41</text>
+  <text x="315" y="32" font-family="FontAwesome, sans-serif" font-size="11" fill="#ffcc00">⚡ 100%</text>
+
+  <!-- App Bar Header -->
+  <rect x="12" y="45" width="336" height="55" fill="url(#headerGrad)"/>
+  <text x="30" y="78" font-family="-apple-system, Roboto, sans-serif" font-size="15" font-weight="800" fill="#ffffff">NDA 2026 Full Mock Test 1</text>
+  <rect x="235" y="60" width="95" height="26" rx="13" fill="rgba(255,204,0,0.2)"/>
+  <text x="282" y="77" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#ffcc00" text-anchor="middle">⏱️ 01:42:15</text>
+
+  <!-- Sub Header / Navigation Strip -->
+  <rect x="12" y="100" width="336" height="35" fill="#f1f5f9"/>
+  <text x="30" y="122" font-family="-apple-system, Roboto, sans-serif" font-size="12" font-weight="700" fill="#001f3f">Question 14 of 120</text>
+  <text x="318" y="122" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#10b981" text-anchor="end">Marks: +2.5 / -0.83</text>
+
+  <!-- Question Card -->
+  <g transform="translate(24, 150)">
+    <rect x="0" y="0" width="312" height="375" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    
+    <text x="16" y="30" font-family="-apple-system, Roboto, sans-serif" font-size="13" font-weight="700" fill="#001f3f">Mathematics (Paper 1 - Trigonometry)</text>
+    <text x="16" y="58" font-family="-apple-system, Roboto, sans-serif" font-size="13" fill="#1e293b" width="280">
+      <tspan x="16" dy="0">If sin A + cos A = √2 cos A, then what is</tspan>
+      <tspan x="16" dy="22">the value of (cos A - sin A)?</tspan>
+    </text>
+
+    <!-- Options List -->
+    <!-- Option A -->
+    <g transform="translate(16, 115)">
+      <rect x="0" y="0" width="280" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <circle cx="22" cy="21" r="9" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <text x="42" y="25" font-family="-apple-system, Roboto, sans-serif" font-size="13" font-weight="600" fill="#334155">A) √2 sin A</text>
+    </g>
+
+    <!-- Option B (Selected) -->
+    <g transform="translate(16, 168)">
+      <rect x="0" y="0" width="280" height="42" rx="8" fill="rgba(0,31,63,0.06)" stroke="#001f3f" stroke-width="2"/>
+      <circle cx="22" cy="21" r="9" fill="#001f3f"/>
+      <circle cx="22" cy="21" r="4" fill="#ffcc00"/>
+      <text x="42" y="25" font-family="-apple-system, Roboto, sans-serif" font-size="13" font-weight="800" fill="#001f3f">B) √2 tan A</text>
+    </g>
+
+    <!-- Option C -->
+    <g transform="translate(16, 221)">
+      <rect x="0" y="0" width="280" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <circle cx="22" cy="21" r="9" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <text x="42" y="25" font-family="-apple-system, Roboto, sans-serif" font-size="13" font-weight="600" fill="#334155">C) ½ √2 sin A</text>
+    </g>
+
+    <!-- Option D -->
+    <g transform="translate(16, 274)">
+      <rect x="0" y="0" width="280" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <circle cx="22" cy="21" r="9" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <text x="42" y="25" font-family="-apple-system, Roboto, sans-serif" font-size="13" font-weight="600" fill="#334155">D) 2 sin A</text>
+    </g>
+
+    <!-- Review & Save buttons -->
+    <rect x="16" y="328" width="130" height="34" rx="6" fill="#f1f5f9"/>
+    <text x="81" y="350" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">🔖 Mark for Review</text>
+
+    <rect x="166" y="328" width="130" height="34" rx="6" fill="url(#goldBtn)"/>
+    <text x="231" y="350" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#001f3f" text-anchor="middle">Save &amp; Next →</text>
+  </g>
+
+  <!-- Bottom App Navigation Bar -->
+  <path d="M 12 550 L 348 550 L 348 600 Q 348 628 322 628 L 38 628 Q 12 628 12 600 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="180" cy="578" r="22" fill="#001f3f"/>
+  <text x="180" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="16" fill="#ffcc00" text-anchor="middle">📝</text>
+  <text x="60" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#64748b">Overview</text>
+  <text x="300" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#64748b">Submit</text>
+</svg>

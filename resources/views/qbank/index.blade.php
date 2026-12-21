@@ -386,7 +386,7 @@
                                                 <ul class="topic-list" style="display:block; padding: 12px 12px 12px 24px; border-top: none; animation: none;">
                                                     @foreach($chapterTopics as $topic)
                                                         <li class="topic-item">
-                                                            <a href="{{ route('qbank.topic', $topic->id) }}" class="topic-link">
+                                                            <a href="{{ Route::has('qbank.seo_topic') ? route('qbank.seo_topic', ['courseSlug' => \Illuminate\Support\Str::slug($course->name), 'chapterSlug' => \Illuminate\Support\Str::slug($chapter->name), 'topicSlug' => \Illuminate\Support\Str::slug($topic->topic)]) : url('/nda-question-bank/' . $topic->id) }}" class="topic-link">
                                                                 {{ $topic->topic }}
                                                             </a>
                                                         </li>

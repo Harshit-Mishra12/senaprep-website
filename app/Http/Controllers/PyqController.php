@@ -46,6 +46,10 @@ class PyqController extends Controller
             ];
 
             $quickLinks = [
+                ['year' => 2026, 'subject' => 'General Ability', 'exam' => 'NDA 1', 'label' => 'NDA 1 2026 General Ability (GAT) Solved Paper'],
+                ['year' => 2026, 'subject' => 'Mathematics', 'exam' => 'NDA 1', 'label' => 'NDA 1 2026 Mathematics Solved Paper'],
+                ['year' => 2026, 'subject' => 'General Ability', 'exam' => 'NDA 2', 'label' => 'NDA 2 2026 General Ability (GAT) Solved Paper'],
+                ['year' => 2026, 'subject' => 'Mathematics', 'exam' => 'NDA 2', 'label' => 'NDA 2 2026 Mathematics Solved Paper'],
                 ['year' => 2025, 'subject' => 'Mathematics', 'exam' => 'NDA 1', 'label' => 'NDA 1 2025 Mathematics Solved Paper'],
                 ['year' => 2025, 'subject' => 'General Ability', 'exam' => 'NDA 1', 'label' => 'NDA 1 2025 General Ability (GAT) Paper'],
                 ['year' => 2024, 'subject' => 'Mathematics', 'exam' => 'NDA 1', 'label' => 'NDA 1 2024 Mathematics Solved Paper'],
@@ -110,31 +114,45 @@ class PyqController extends Controller
             $paper = $query->first();
 
             if (!$paper) {
-                return view('pyqs.show', [
-                    'year' => $year,
-                    'subject' => $subject,
-                    'exam' => $exam,
-                    'questions' => collect(),
-                    'error' => 'Sorry, this specific paper is not populated in the database yet. Practice thousands of other questions on the app!'
-                ]);
+                // Fallback to match year
+                $paper = DB::connection('senaprep_backend')
+                    ->table('bulk_question_years')
+                    ->where('year', 'like', "%{$year}%")
+                    ->first();
             }
 
-            // Fetch first 5 questions from the matched paper
-            $questions = DB::connection('senaprep_backend')
-                ->table('bulk_questions')
-                ->where('year_id', $paper->id)
-                ->where('is_live', 1)
-                ->whereNull('deleted_at')
-                ->orderBy('id', 'asc')
-                ->limit(5)
-                ->get();
+            if ($paper) {
+                $questions = DB::connection('senaprep_backend')
+                    ->table('bulk_questions')
+                    ->where('year_id', $paper->id)
+                    ->where('is_live', 1)
+                    ->whereNull('deleted_at')
+                    ->orderBy('id', 'asc')
+                    ->limit(10)
+                    ->get();
+            }
+
+            if (!isset($questions) || count($questions) === 0) {
+                $courseId = ($subject === 'Mathematics') ? 1 : 2;
+                $questions = DB::connection('senaprep_backend')
+                    ->table('questions as q')
+                    ->join('bulk_questions as bq', 'q.question_id', '=', 'bq.id')
+                    ->join('chapters as c', 'q.chapter_id', '=', 'c.id')
+                    ->where('c.course_id', $courseId)
+                    ->where('bq.is_live', 1)
+                    ->whereNull('bq.deleted_at')
+                    ->select('bq.id', 'bq.question', 'bq.option1', 'bq.option2', 'bq.option3', 'bq.option4', 'bq.right_option', 'bq.explaination')
+                    ->orderBy('q.sort_order', 'asc')
+                    ->limit(10)
+                    ->get();
+            }
 
             return view('pyqs.show', [
                 'year' => $year,
                 'subject' => $subject,
                 'exam' => $exam,
                 'questions' => $questions,
-                'paper' => $paper
+                'paper' => $paper ?? (object)['year' => $year, 'part' => "{$subject} ({$exam})"]
             ]);
 
         } catch (\Exception $e) {

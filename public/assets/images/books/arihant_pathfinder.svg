@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="50%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="goldBanner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Book Container with 3D Effect -->
+  <g filter="url(#shadow)">
+    <!-- Base Cover -->
+    <rect x="15" y="10" width="270" height="380" rx="6" fill="url(#bgGrad)"/>
+    <!-- Spine Effect -->
+    <rect x="15" y="10" width="12" height="380" rx="2" fill="rgba(0,0,0,0.25)"/>
+    <line x1="27" y1="10" x2="27" y2="390" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    
+    <!-- Top Publisher Bar -->
+    <rect x="35" y="25" width="235" height="30" rx="4" fill="#ffffff"/>
+    <text x="152" y="45" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="14" fill="#b91c1c" text-anchor="middle" letter-spacing="1">ARIHANT EXPERTS</text>
+
+    <!-- Subtitle Badge -->
+    <rect x="35" y="70" width="235" height="24" rx="12" fill="url(#goldBanner)"/>
+    <text x="152" y="86" font-family="'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="11" fill="#000000" text-anchor="middle">LATEST 2026 REVISED EDITION</text>
+
+    <!-- Main Title -->
+    <text x="152" y="145" font-family="'Impact', 'Arial Black', sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">PATHFINDER</text>
+    <text x="152" y="175" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="20" fill="#fef08a" text-anchor="middle" letter-spacing="2">NDA &amp; NA</text>
+    <text x="152" y="195" font-family="'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="11" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">NATIONAL DEFENCE ACADEMY</text>
+    <text x="152" y="210" font-family="'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="11" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">&amp; NAVAL ACADEMY</text>
+
+    <!-- Decorative Divider Line -->
+    <line x1="50" y1="225" x2="254" y2="225" stroke="#fef08a" stroke-width="2"/>
+
+    <!-- Coverage Badges -->
+    <g transform="translate(45, 240)">
+      <rect x="0" y="0" width="210" height="75" rx="6" fill="rgba(0,0,0,0.3)"/>
+      <text x="105" y="22" font-family="'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">COMPLETE STUDY GUIDE</text>
+      <text x="105" y="42" font-family="'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="11" fill="#fde047" text-anchor="middle">✓ Mathematics (300 Marks)</text>
+      <text x="105" y="60" font-family="'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="11" fill="#fde047" text-anchor="middle">✓ General Ability Test (600 Marks)</text>
+    </g>
+
+    <!-- Bottom Emblem & Footer -->
+    <circle cx="152" cy="345" r="18" fill="#ffffff" opacity="0.95"/>
+    <path d="M144 345 L150 351 L160 339" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="152" y="375" font-family="'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="10" fill="#ffffff" text-anchor="middle" opacity="0.9">ARIHANT PUBLICATIONS INDIA</text>
+  </g>
+</svg>

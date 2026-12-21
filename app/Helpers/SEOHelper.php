@@ -14,7 +14,7 @@ class SEOHelper
             'logo' => asset('assets/images/logo.png'),
             'contactPoint' => [
                 '@type' => 'ContactPoint',
-                'email' => 'support@senaprep.in',
+                'email' => 'senaprep@gmail.com',
                 'contactType' => 'customer support'
             ]
         ];
@@ -168,6 +168,8 @@ class SEOHelper
             'description' => 'SenaPrep is an online platform dedicated exclusively to NDA (National Defence Academy) exam preparation, offering mock tests, study materials, and past year solved question papers.',
             'address' => [
                 '@type' => 'PostalAddress',
+                'addressLocality' => 'Mumbai',
+                'addressRegion' => 'Maharashtra',
                 'addressCountry' => 'IN'
             ]
         ];

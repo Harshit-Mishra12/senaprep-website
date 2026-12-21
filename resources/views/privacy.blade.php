@@ -33,7 +33,7 @@
             <p style="margin-bottom: 20px;">Last updated: May 12, 2026</p>
             
             <h2>1. Introduction</h2>
-            <p style="margin-bottom: 20px;">Welcome to SenaPrep. SenaPrep is owned and operated by Boxinall Softech Pvt Ltd. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website or use our mobile application.</p>
+            <p style="margin-bottom: 20px;">Welcome to SenaPrep. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website or use our mobile application.</p>
 
             <h2>2. Data We Collect</h2>
             <div style="margin-bottom: 20px;">
@@ -61,7 +61,7 @@
             <p style="margin-bottom: 20px;">We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed.</p>
 
             <h2>5. Contact Us</h2>
-            <p style="margin-bottom: 30px;">If you have any questions about this privacy policy or our privacy practices, please contact us at: support@senaprep.in. For more details on your rights, please read our <a href="{{ route('terms') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Terms & Conditions</a> page, or reach out to us directly through the <a href="{{ route('contact') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Contact Page</a>.</p>
+            <p style="margin-bottom: 30px;">If you have any questions about this privacy policy or our privacy practices, please contact us at: senaprep@gmail.com. For more details on your rights, please read our <a href="{{ route('terms') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Terms & Conditions</a> page, or reach out to us directly through the <a href="{{ route('contact') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Contact Page</a>.</p>
 
             <!-- CTA Banner -->
             <div class="cta-banner" style="background: linear-gradient(135deg, var(--primary-color) 0%, #1a365d 100%); color: var(--white); padding: 40px; border-radius: 8px; text-align: center; margin-top: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">

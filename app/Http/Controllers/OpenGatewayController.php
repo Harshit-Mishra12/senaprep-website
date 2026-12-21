@@ -153,4 +153,146 @@ class OpenGatewayController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Fetch active subscription plans.
+     */
+    public function subscriptions()
+    {
+        try {
+            $plans = DB::connection('senaprep_backend')
+                ->table('subscriptions')
+                ->where('status', 'Active')
+                ->orderBy('order', 'asc')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $plans
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unable to fetch subscriptions',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Fetch paginated real questions for a topic.
+     */
+    public function topicQuestions(Request $request)
+    {
+        $topicId = $request->query('topic_id');
+        $page = (int) $request->query('page', 1);
+        $limit = (int) $request->query('limit', 10);
+        $offset = max(0, ($page - 1) * $limit);
+
+        if (!$topicId) {
+            return response()->json(['success' => false, 'message' => 'topic_id is required'], 400);
+        }
+
+        try {
+            $baseQuery = DB::connection('senaprep_backend')
+                ->table('questions as q')
+                ->join('bulk_questions as bq', 'q.question_id', '=', 'bq.id')
+                ->where('q.topic_id', $topicId)
+                ->where('bq.is_live', 1)
+                ->whereNull('bq.deleted_at');
+
+            $total = $baseQuery->count();
+
+            $questions = (clone $baseQuery)
+                ->select('bq.id', 'bq.question', 'bq.option1', 'bq.option2', 'bq.option3', 'bq.option4', 'bq.right_option', 'bq.explaination')
+                ->orderBy('q.sort_order', 'asc')
+                ->offset($offset)
+                ->limit($limit)
+                ->get();
+
+            // Fallback: If topic_id returns 0 questions, query by batch_id (chapter_id)
+            if ($total === 0) {
+                $topic = DB::connection('senaprep_backend')->table('topic_materials')->where('id', $topicId)->first();
+                if ($topic) {
+                    $chapterQuery = DB::connection('senaprep_backend')
+                        ->table('questions as q')
+                        ->join('bulk_questions as bq', 'q.question_id', '=', 'bq.id')
+                        ->where('q.chapter_id', $topic->batch_id)
+                        ->where('bq.is_live', 1)
+                        ->whereNull('bq.deleted_at');
+
+                    $total = $chapterQuery->count();
+                    $questions = (clone $chapterQuery)
+                        ->select('bq.id', 'bq.question', 'bq.option1', 'bq.option2', 'bq.option3', 'bq.option4', 'bq.right_option', 'bq.explaination')
+                        ->orderBy('q.sort_order', 'asc')
+                        ->offset($offset)
+                        ->limit($limit)
+                        ->get();
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'current_page' => $page,
+                'per_page' => $limit,
+                'total' => $total,
+                'last_page' => max(1, (int) ceil($total / $limit)),
+                'data' => $questions
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Unable to fetch topic questions', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Fetch Current Affairs for Open Gateway API (Mobile App & Web Widget).
+     */
+    public function currentAffairs(Request $request)
+    {
+        $category = $request->query('category');
+        $search = $request->query('search');
+        $limit = (int) $request->query('limit', 15);
+        $page = (int) $request->query('page', 1);
+        $offset = ($page - 1) * $limit;
+
+        try {
+            $query = DB::connection('senaprep_backend')
+                ->table('current_affairs');
+
+            if ($category && strtolower($category) !== 'all') {
+                $query->where('category', 'LIKE', '%' . $category . '%');
+            }
+
+            if ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'LIKE', '%' . $search . '%')
+                      ->orWhere('summary', 'LIKE', '%' . $search . '%')
+                      ->orWhere('source', 'LIKE', '%' . $search . '%');
+                });
+            }
+
+            $total = $query->count();
+
+            $items = $query->orderBy('event_date', 'desc')
+                ->orderBy('id', 'desc')
+                ->offset($offset)
+                ->limit($limit)
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'current_page' => $page,
+                'per_page' => $limit,
+                'total' => $total,
+                'last_page' => max(1, (int) ceil($total / $limit)),
+                'data' => $items
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unable to fetch current affairs',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }

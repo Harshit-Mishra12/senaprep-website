@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="100%" height="100%">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#001f3f"/>
+      <stop offset="100%" stop-color="#003366"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Device Outer Frame -->
+  <rect x="5" y="5" width="350" height="630" rx="32" fill="#0f172a" filter="url(#cardShadow)"/>
+  <rect x="12" y="12" width="336" height="616" rx="26" fill="#f8fafc"/>
+
+  <!-- Phone Status Bar -->
+  <path d="M 12 38 Q 12 12 38 12 L 322 12 Q 348 12 348 38 L 348 45 L 12 45 Z" fill="url(#headerGrad)"/>
+  <text x="30" y="32" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#ffffff">11:20</text>
+  <text x="315" y="32" font-family="FontAwesome, sans-serif" font-size="11" fill="#ffcc00">⚡ 96%</text>
+
+  <!-- App Bar Header -->
+  <rect x="12" y="45" width="336" height="60" fill="url(#headerGrad)"/>
+  <text x="30" y="80" font-family="-apple-system, Roboto, sans-serif" font-size="16" font-weight="800" fill="#ffffff">Verified Solution Logic</text>
+
+  <!-- Question & Correct Answer Card -->
+  <g transform="translate(24, 118)">
+    <rect x="0" y="0" width="312" height="420" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    
+    <rect x="16" y="14" width="130" height="24" rx="12" fill="rgba(16,185,129,0.15)"/>
+    <text x="81" y="30" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">✓ Correct Answer: (B)</text>
+
+    <!-- Formula Shortcut Callout -->
+    <g transform="translate(16, 50)">
+      <rect x="0" y="0" width="280" height="58" rx="8" fill="rgba(255,204,0,0.15)" stroke="#ffcc00" stroke-width="1.5"/>
+      <text x="12" y="22" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#001f3f">💡 SENAPREP SHORTCUT FORMULA:</text>
+      <text x="12" y="42" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#001f3f">sin A + cos A = √2 cos A ⇒ cos A - sin A = √2 sin A</text>
+    </g>
+
+    <!-- Step 1 -->
+    <text x="16" y="130" font-family="-apple-system, Roboto, sans-serif" font-size="12" font-weight="800" fill="#001f3f">Step 1: Squaring both sides of the equation</text>
+    <text x="16" y="148" font-family="Courier New, monospace" font-size="11" fill="#334155">(sin A + cos A)² = (√2 cos A)²</text>
+    <text x="16" y="166" font-family="Courier New, monospace" font-size="11" fill="#334155">sin² A + cos² A + 2 sin A cos A = 2 cos² A</text>
+
+    <!-- Step 2 -->
+    <text x="16" y="196" font-family="-apple-system, Roboto, sans-serif" font-size="12" font-weight="800" fill="#001f3f">Step 2: Simplifying trigonometric identity</text>
+    <text x="16" y="214" font-family="Courier New, monospace" font-size="11" fill="#334155">1 + 2 sin A cos A = 2 cos² A</text>
+    <text x="16" y="232" font-family="Courier New, monospace" font-size="11" fill="#334155">2 sin A cos A = 2 cos² A - 1 = cos 2A</text>
+
+    <!-- Step 3 -->
+    <text x="16" y="262" font-family="-apple-system, Roboto, sans-serif" font-size="12" font-weight="800" fill="#001f3f">Step 3: Calculating (cos A - sin A)²</text>
+    <text x="16" y="280" font-family="Courier New, monospace" font-size="11" fill="#334155">(cos A - sin A)² = 1 - 2 sin A cos A = 2 sin² A</text>
+    <text x="16" y="298" font-family="Courier New, monospace" font-size="11" font-weight="700" fill="#047857">∴ cos A - sin A = √2 sin A (Hence proved)</text>
+
+    <!-- Academic Note -->
+    <rect x="16" y="320" width="280" height="42" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="26" y="345" font-family="-apple-system, Roboto, sans-serif" font-size="11" fill="#475569">📌 Verified by SenaPrep NDA Maths Faculty</text>
+
+    <!-- Practice similar button -->
+    <rect x="16" y="372" width="280" height="34" rx="6" fill="#001f3f"/>
+    <text x="156" y="394" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="800" fill="#ffcc00" text-anchor="middle">Practice 10 Similar Trigonometry Questions →</text>
+  </g>
+
+  <!-- Bottom App Navigation Bar -->
+  <path d="M 12 550 L 348 550 L 348 600 Q 348 628 322 628 L 38 628 Q 12 628 12 600 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="180" cy="578" r="22" fill="#001f3f"/>
+  <text x="180" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="16" fill="#ffcc00" text-anchor="middle">💡</text>
+  <text x="60" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#64748b">Back</text>
+  <text x="300" y="583" font-family="-apple-system, Roboto, sans-serif" font-size="11" font-weight="700" fill="#64748b">Share</text>
+</svg>

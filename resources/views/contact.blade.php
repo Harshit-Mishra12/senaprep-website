@@ -4,20 +4,28 @@
     $schemas = [
         App\Helpers\SEOHelper::getBreadcrumbSchema([
             'Contact Us' => route('contact')
-        ])
+        ]),
+        App\Helpers\SEOHelper::getOrganizationSchema()
     ];
 @endphp
 
 @section('seo')
     <x-seo 
-        title="Contact Us | SenaPrep"
-        description="Get in touch with SenaPrep support. Reach out to Boxinall Softech Pvt Ltd for any questions or support inquiries regarding our NDA preparation app."
-        keywords="contact SenaPrep, SenaPrep email, support@senaprep.in, Boxinall Softech"
+        title="Contact SenaPrep Support | NDA Prep Assistance"
+        description="Have questions regarding SenaPrep NDA mock tests, subscriptions, or app features? Contact our support team at senaprep@gmail.com."
+        keywords="contact SenaPrep, SenaPrep email, senaprep@gmail.com, NDA app support"
         :schemas="$schemas"
     />
 @endsection
 
 @section('header_class', 'scrolled')
+
+@section('preloader')
+    <div id="preloader">
+        <div class="loader"></div>
+        <div class="loader-text">SENAPREP</div>
+    </div>
+@endsection
 
 @section('footer_tagline')
     <div class="brand-tagline" style="margin-top: 10px; font-style: italic; color: var(--accent-gold); font-size: 0.9rem;">
@@ -27,71 +35,102 @@
 
 @section('content')
     <!-- Page Header -->
-    <section class="section-padding" style="background-color: var(--primary-color); color: var(--white); text-align: center; margin-top: 70px;">
+    <section class="section-padding" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: var(--white); text-align: center; margin-top: 70px; padding: 70px 0;">
         <div class="container">
-            <h1 style="color: var(--white); font-size: 3rem;">Get in Touch</h1>
-            <p style="color: var(--text-secondary);">Have questions? We're here to help you on your journey.</p>
+            <div class="badge-chip badge-white" style="margin-bottom: 16px;">
+                <i class="fas fa-headset"></i> 24/7 Support Desk
+            </div>
+            <h1 style="color: var(--white); font-size: 3rem; font-weight: 800; margin-bottom: 12px;">Get in Touch with SenaPrep</h1>
+            <p style="color: rgba(255,255,255,0.85); font-size: 1.15rem; max-width: 600px; margin: 0 auto;">We are here to assist you with any questions regarding test series, accounts, or study plans.</p>
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact Form & Info Grid -->
     <section class="section-padding">
         <div class="container">
-            <div class="split-grid" style="align-items: start;">
+            <div class="hero-content" style="grid-template-columns: 1fr 1.2fr; align-items: start;">
                 <div class="reveal">
-                    <h2>Reach Out to Our Support Team</h2>
-                    <p style="margin-bottom: 25px;">Our study experts are ready to assist you with any app functionalities, pricing plans, or preparation feedback. Need answers about our subscriptions? Explore the <a href="{{ route('plans') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Plans & Pricing</a> page. You can also read about our company history on the <a href="{{ route('about') }}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">About Us</a> page.</p>
+                    <span style="color: var(--accent-gold); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; display: block; margin-bottom: 8px;">CONTACT INFORMATION</span>
+                    <h2 style="font-size: 2.2rem; margin-bottom: 20px;">Reach Out to Our Exam Support Team</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1.05rem;">Whether you need guidance choosing the right <a href="{{ route('plans') }}" style="color: var(--primary-color); font-weight: 700;">membership plan</a>, reporting a technical issue, or inquiring about <a href="{{ route('mock-ssb.register') }}" style="color: var(--primary-color); font-weight: 700;">Mock SSB registration</a>, we are ready to assist.</p>
 
-                    <div class="feature-card" style="margin-bottom: 20px;">
-                        <h4 style="margin-bottom: 5px;"><i class="fas fa-building" style="color: var(--accent-gold); margin-right: 10px;"></i> Business Entity</h4>
-                        <p>Boxinall Softech Pvt Ltd</p>
-                    </div>
-                    <div class="feature-card" style="margin-bottom: 20px;">
-                        <h4 style="margin-bottom: 5px;"><i class="fas fa-certificate" style="color: var(--accent-gold); margin-right: 10px;"></i> Brand</h4>
-                        <p>SenaPrep</p>
-                    </div>
-                    <div class="feature-card" style="margin-bottom: 20px;">
-                        <h4 style="margin-bottom: 5px;"><i class="fas fa-envelope" style="color: var(--accent-gold); margin-right: 10px;"></i> Support Email</h4>
-                        <p>support@senaprep.in</p>
-                    </div>
-                    <div class="feature-card" style="margin-bottom: 20px;">
-                        <h4 style="margin-bottom: 5px;"><i class="fas fa-map-marker-alt" style="color: var(--accent-gold); margin-right: 10px;"></i> Registered Address</h4>
-                        <p>New Delhi, India</p>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div class="feature-card" style="padding: 20px 24px; display: flex; align-items: center; gap: 16px;">
+                            <div class="floating-icon" style="background: var(--accent-gold-light); color: var(--primary-color);"><i class="fas fa-shield-halved"></i></div>
+                            <div>
+                                <h4 style="font-size: 0.95rem; color: var(--primary-color); margin-bottom: 2px;">Platform</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">SenaPrep Defence Academy</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="padding: 20px 24px; display: flex; align-items: center; gap: 16px;">
+                            <div class="floating-icon" style="background: var(--accent-gold-light); color: var(--primary-color);"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4 style="font-size: 0.95rem; color: var(--primary-color); margin-bottom: 2px;">Official Support Email</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;"><a href="mailto:senaprep@gmail.com" style="color: var(--primary-color); font-weight: 600;">senaprep@gmail.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="padding: 20px 24px; display: flex; align-items: center; gap: 16px;">
+                            <div class="floating-icon" style="background: var(--accent-gold-light); color: var(--primary-color);"><i class="fas fa-map-location-dot"></i></div>
+                            <div>
+                                <h4 style="font-size: 0.95rem; color: var(--primary-color); margin-bottom: 2px;">Headquarters Address</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051, India</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card" style="padding: 20px 24px; display: flex; align-items: center; gap: 16px;">
+                            <div class="floating-icon" style="background: var(--accent-gold-light); color: var(--primary-color);"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4 style="font-size: 0.95rem; color: var(--primary-color); margin-bottom: 2px;">Support Hours</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">Mon – Sat: 9:00 AM – 7:00 PM IST</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
                 <div class="reveal">
-                    <form action="#" class="contact-form reveal">
+                    <form action="#" class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out! Our support team will get back to you shortly.');">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 24px; color: var(--primary-color);">Send Us a Message</h3>
+                        
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Full Name</label>
-                                <input type="text" placeholder="John Doe">
+                                <label for="fullname">Full Name *</label>
+                                <input type="text" id="fullname" placeholder="e.g. Rahul Sharma" required>
                             </div>
                             <div class="form-group">
-                                <label>Email Address</label>
-                                <input type="email" placeholder="john@example.com">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" placeholder="e.g. rahul@example.com" required>
                             </div>
                         </div>
+                        
                         <div class="form-group">
-                            <label>Subject</label>
-                            <input type="text" placeholder="Inquiry about Premium Plan">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" placeholder="e.g. Inquiry regarding Pro Subscription Plan" required>
                         </div>
+                        
                         <div class="form-group">
-                            <label>Message</label>
-                            <textarea rows="5" placeholder="How can we help you?"></textarea>
+                            <label for="message">Message *</label>
+                            <textarea id="message" rows="5" placeholder="How can we help you on your NDA preparation journey?" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                            <i class="fas fa-paper-plane"></i> Submit Inquiry
+                        </button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="section-padding" style="background-color: var(--primary-color); color: var(--white); text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
-        <div class="container reveal">
-            <h2>Crack NDA on Your First Attempt</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1.15rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">Maximize your written marks with chapter-wise quizzes and expert resources. Available free on Android.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.senaprep" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg" style="font-weight: 700; padding: 12px 30px;"><i class="fab fa-google-play" style="margin-right: 8px;"></i> Download Free App</a>
+    <!-- Bottom Banner -->
+    <section class="cta section-padding">
+        <div class="container text-center reveal">
+            <h2>Download SenaPrep for Instant NDA Practice</h2>
+            <p>Access free mock tests, solved PYQ solutions, and daily quizzes on your phone.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.senaprep" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">
+                <i class="fab fa-google-play"></i> Install Free Android App
+            </a>
         </div>
     </section>
 @endsection

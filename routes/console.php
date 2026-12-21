@@ -12,3 +12,7 @@ Artisan::command('seo:generate', function () {
     (new \App\Http\Controllers\SeoController)->generatePhysicalSitemap();
     $this->info('Sitemap and robots.txt generated successfully!');
 })->purpose('Generate physical sitemap.xml and robots.txt in the public directory');
+
+// Schedule automated daily Current Affairs RSS fetcher (Runs every 6 hours)
+\Illuminate\Support\Facades\Schedule::command('fetch:current-affairs')->everySixHours();
+

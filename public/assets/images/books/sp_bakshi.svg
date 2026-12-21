@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="englishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="50%" stop-color="#075985"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <linearGradient id="accentBadge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Base Cover -->
+    <rect x="15" y="10" width="270" height="380" rx="6" fill="url(#englishGrad)"/>
+    <!-- Spine Effect -->
+    <rect x="15" y="10" width="12" height="380" rx="2" fill="rgba(0,0,0,0.25)"/>
+    <line x1="27" y1="10" x2="27" y2="390" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+    
+    <!-- Top Publisher Bar -->
+    <rect x="35" y="25" width="235" height="28" rx="4" fill="#ffffff"/>
+    <text x="152" y="44" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="12" fill="#0369a1" text-anchor="middle" letter-spacing="1">ARIHANT COMPETITION SERIES</text>
+
+    <!-- Main Title -->
+    <text x="152" y="105" font-family="'Impact', 'Arial Black', sans-serif" font-size="28" fill="#fef08a" text-anchor="middle" letter-spacing="1">OBJECTIVE</text>
+    <text x="152" y="140" font-family="'Impact', 'Arial Black', sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">GENERAL</text>
+    <text x="152" y="175" font-family="'Impact', 'Arial Black', sans-serif" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">ENGLISH</text>
+
+    <!-- Author Badge -->
+    <rect x="45" y="195" width="210" height="32" rx="6" fill="url(#accentBadge)"/>
+    <text x="152" y="216" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="14" fill="#0f172a" text-anchor="middle">By S.P. BAKSHI</text>
+
+    <!-- Feature Box -->
+    <g transform="translate(45, 245)">
+      <rect x="0" y="0" width="210" height="80" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+      <text x="105" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="11" fill="#ffffff" text-anchor="middle">FOR UPSC NDA, CDS &amp; SSC</text>
+      <text x="105" y="44" font-family="'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="10" fill="#bae6fd" text-anchor="middle">Spotting Errors • Synonyms &amp; Antonyms</text>
+      <text x="105" y="62" font-family="'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="10" fill="#bae6fd" text-anchor="middle">Idioms &amp; Phrases • Sentence Completion</text>
+    </g>
+
+    <!-- Bottom Footer -->
+    <text x="152" y="365" font-family="'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="10" fill="#ffffff" text-anchor="middle" opacity="0.85">REVISED &amp; ENLARGED EDITION</text>
+  </g>
+</svg>

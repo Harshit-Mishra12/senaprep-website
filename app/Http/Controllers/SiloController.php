@@ -25,45 +25,82 @@ class SiloController extends Controller
         // Load all silos for sidebar/directory navigation
         $allSilos = $silosConfig['silos'];
 
-        // Query database content if this is one of our dynamic pages
+        // Query database content for dynamic syllabus and question bank links
         $courses = collect();
         $chapters = collect();
         $topics = collect();
+        $siloChapters = collect();
+        $siloTopics = collect();
 
-        if ($silo === 'nda-study-material' || $silo === 'nda-syllabus') {
-            try {
-                $courses = DB::connection('senaprep_backend')
-                    ->table('courses')
-                    ->where('status', '1')
-                    ->get();
+        try {
+            $courses = DB::connection('senaprep_backend')
+                ->table('courses')
+                ->where('status', '1')
+                ->get();
 
-                $chapters = DB::connection('senaprep_backend')
-                    ->table('chapters')
-                    ->where('is_live', 1)
-                    // Exclude Chemistry chapter (id=4) from General Science — it has its own dedicated course (id=5)
-                    ->whereNotIn('id', [4])
-                    ->orderBy('sort_order', 'asc')
-                    ->get()
-                    ->groupBy('course_id');
+            $chapters = DB::connection('senaprep_backend')
+                ->table('chapters')
+                ->where('is_live', 1)
+                // Exclude Chemistry chapter (id=4) from General Science — it has its own dedicated course (id=5)
+                ->whereNotIn('id', [4])
+                ->orderBy('sort_order', 'asc')
+                ->get()
+                ->groupBy('course_id');
 
-                $topics = DB::connection('senaprep_backend')
-                    ->table('topic_materials')
-                    ->where('is_live', 1)
-                    ->where('status', '1')
-                    ->orderBy('id', 'asc')
-                    ->get()
-                    ->groupBy('batch_id'); // batch_id is chapter_id
-            } catch (\Exception $e) {
-                // Fail-safe if DB is offline or not configured
+            $topics = DB::connection('senaprep_backend')
+                ->table('topic_materials')
+                ->where('is_live', 1)
+                ->where('status', '1')
+                ->orderBy('id', 'asc')
+                ->get()
+                ->groupBy('batch_id'); // batch_id is chapter_id
+
+            $allChaptersList = DB::connection('senaprep_backend')
+                ->table('chapters')
+                ->where('is_live', 1)
+                ->whereNotIn('id', [4])
+                ->orderBy('sort_order', 'asc')
+                ->get();
+
+            $siloLower = strtolower($silo);
+
+            if ($siloLower === 'nda-maths') {
+                $siloChapters = $allChaptersList->where('course_id', 1);
+            } elseif ($siloLower === 'nda-english') {
+                $siloChapters = $allChaptersList->where('course_id', 2);
+            } elseif ($siloLower === 'nda-physics') {
+                $siloChapters = $allChaptersList->where('course_id', 4);
+            } elseif ($siloLower === 'nda-chemistry') {
+                $siloChapters = $allChaptersList->where('course_id', 5);
+            } elseif ($siloLower === 'nda-biology') {
+                $siloChapters = $allChaptersList->where('course_id', 3);
+            } elseif ($siloLower === 'nda-history') {
+                $siloChapters = $allChaptersList->whereIn('id', [27]);
+            } elseif ($siloLower === 'nda-geography') {
+                $siloChapters = $allChaptersList->whereIn('id', [28]);
+            } elseif ($siloLower === 'nda-polity') {
+                $siloChapters = $allChaptersList->whereIn('id', [29]);
+            } elseif ($siloLower === 'nda-economy') {
+                $siloChapters = $allChaptersList->whereIn('id', [30]);
+            } elseif ($siloLower === 'nda-current-affairs') {
+                $siloChapters = $allChaptersList->whereIn('id', [40, 41, 42, 43]);
+            } elseif ($siloLower === 'nda-gat') {
+                $siloChapters = $allChaptersList->whereIn('course_id', [2, 3, 4, 5, 6]);
+            } else {
+                $siloChapters = $allChaptersList;
             }
+
+            $siloTopics = $topics;
+        } catch (\Exception $e) {
+            // Fail-safe if DB is offline or not configured
         }
 
         $viewName = 'silo.' . str_replace('-', '_', $silo);
         if (view()->exists($viewName)) {
-            return view($viewName, compact('siloData', 'allSilos', 'courses', 'chapters', 'topics'));
+            return view($viewName, compact('siloData', 'allSilos', 'courses', 'chapters', 'topics', 'siloChapters', 'siloTopics'));
         }
 
-        return view('silo.landing', compact('siloData', 'allSilos', 'courses', 'chapters', 'topics'));
+        return view('silo.landing', compact('siloData', 'allSilos', 'courses', 'chapters', 'topics', 'siloChapters', 'siloTopics'));
     }
 
     /**
@@ -576,68 +613,130 @@ class SiloController extends Controller
     }
 
     /**
-     * Display up to 5 questions for a specific topic, with option to download the app for more.
+     * Display questions for a specific topic using SEO-friendly URL: /nda-question-bank/{courseSlug}/{chapterSlug}/{topicSlug}
+     */
+    public function showQuestionBankSeoTopic($courseSlug, $chapterSlug, $topicSlug)
+    {
+        try {
+            $courses = DB::connection('senaprep_backend')->table('courses')->get();
+            $course = $courses->first(fn($c) => Str::slug($c->name) === strtolower($courseSlug) || Str::slug($c->slug ?? '') === strtolower($courseSlug));
+            
+            if (!$course) {
+                $course = $courses->first();
+            }
+
+            $chapters = DB::connection('senaprep_backend')->table('chapters')->get();
+            $chapter = $chapters->first(fn($ch) => Str::slug($ch->name) === strtolower($chapterSlug));
+
+            $topicsQuery = DB::connection('senaprep_backend')->table('topic_materials');
+            if ($chapter) {
+                $topicsQuery->where('batch_id', $chapter->id);
+            }
+            $allTopics = $topicsQuery->get();
+            $topic = $allTopics->first(fn($t) => Str::slug($t->topic) === strtolower($topicSlug));
+
+            if (!$topic && count($allTopics) > 0) {
+                $topic = $allTopics->first();
+            }
+
+            if (!$topic) {
+                // Try finding by id if topicSlug is numeric
+                if (is_numeric($topicSlug)) {
+                    $topic = DB::connection('senaprep_backend')->table('topic_materials')->where('id', $topicSlug)->first();
+                }
+            }
+
+            if (!$topic) {
+                abort(404, 'Topic not found');
+            }
+
+            return $this->renderTopicView($topic, $chapter, $course, $courseSlug, $chapterSlug, $topicSlug);
+        } catch (\Exception $e) {
+            abort(500, 'Database error: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Legacy route handler for /nda-question-bank/{topicId} - 301 Redirects to SEO friendly URL.
      */
     public function showQuestionBankTopic($topicId)
     {
         try {
-            $topic = DB::connection('senaprep_backend')
-                ->table('topic_materials')
-                ->where('id', $topicId)
-                ->first();
-
+            $topic = DB::connection('senaprep_backend')->table('topic_materials')->where('id', $topicId)->first();
             if (!$topic) {
                 abort(404);
             }
 
-            $chapter = DB::connection('senaprep_backend')
-                ->table('chapters')
-                ->where('id', $topic->batch_id)
-                ->first();
+            $chapter = DB::connection('senaprep_backend')->table('chapters')->where('id', $topic->batch_id)->first();
+            $course = DB::connection('senaprep_backend')->table('courses')->where('id', $topic->course_id)->first();
 
-            $course = DB::connection('senaprep_backend')
-                ->table('courses')
-                ->where('id', $topic->course_id)
-                ->first();
+            $courseSlug = Str::slug($course->name ?? 'course');
+            $chapterSlug = Str::slug($chapter->name ?? 'chapter');
+            $topicSlug = Str::slug($topic->topic ?? 'topic');
 
-            // Fetch max 5 questions mapped to this topic
-            $questions = DB::connection('senaprep_backend')
+            return redirect()->route('qbank.seo_topic', [
+                'courseSlug' => $courseSlug,
+                'chapterSlug' => $chapterSlug,
+                'topicSlug' => $topicSlug
+            ], 301);
+        } catch (\Exception $e) {
+            abort(500, 'Database error: ' . $e->getMessage());
+        }
+    }
+
+    protected function renderTopicView($topic, $chapter, $course, $courseSlug, $chapterSlug, $topicSlug)
+    {
+        $baseQuery = DB::connection('senaprep_backend')
+            ->table('questions as q')
+            ->join('bulk_questions as bq', 'q.question_id', '=', 'bq.id')
+            ->where('q.topic_id', $topic->id)
+            ->where('bq.is_live', 1)
+            ->whereNull('bq.deleted_at');
+
+        $totalQuestions = $baseQuery->count();
+
+        $questions = (clone $baseQuery)
+            ->select('bq.id', 'bq.question', 'bq.option1', 'bq.option2', 'bq.option3', 'bq.option4', 'bq.right_option', 'bq.explaination')
+            ->orderBy('q.sort_order', 'asc')
+            ->limit(10)
+            ->get();
+
+        if (count($questions) < 10 && $chapter) {
+            $chapterQuestions = DB::connection('senaprep_backend')
                 ->table('questions as q')
                 ->join('bulk_questions as bq', 'q.question_id', '=', 'bq.id')
-                ->where('q.topic_id', $topicId)
+                ->where('q.chapter_id', $chapter->id)
                 ->where('bq.is_live', 1)
                 ->whereNull('bq.deleted_at')
                 ->select('bq.id', 'bq.question', 'bq.option1', 'bq.option2', 'bq.option3', 'bq.option4', 'bq.right_option', 'bq.explaination')
                 ->orderBy('q.sort_order', 'asc')
-                ->limit(5)
+                ->limit(10)
                 ->get();
 
-            // Fallback: If no topic-specific questions are mapped, load chapter-specific questions
-            if (count($questions) === 0) {
-                $questions = DB::connection('senaprep_backend')
+            if (count($chapterQuestions) > count($questions)) {
+                $questions = $chapterQuestions;
+                $totalQuestions = DB::connection('senaprep_backend')
                     ->table('questions as q')
                     ->join('bulk_questions as bq', 'q.question_id', '=', 'bq.id')
-                    ->where('q.chapter_id', $topic->batch_id)
+                    ->where('q.chapter_id', $chapter->id)
                     ->where('bq.is_live', 1)
                     ->whereNull('bq.deleted_at')
-                    ->select('bq.id', 'bq.question', 'bq.option1', 'bq.option2', 'bq.option3', 'bq.option4', 'bq.right_option', 'bq.explaination')
-                    ->orderBy('q.sort_order', 'asc')
-                    ->limit(5)
-                    ->get();
+                    ->count();
             }
-
-            $siloData = [
-                'title' => htmlspecialchars($topic->topic) . ' Practice Questions - NDA ' . htmlspecialchars($course->name ?? 'GAT') . ' Question Bank',
-                'meta_description' => 'Practice 5 exam-level questions for ' . htmlspecialchars($topic->topic) . ' under NDA ' . htmlspecialchars($course->name ?? 'GAT') . '. View detailed explanations and download the app to solve 10,000+ more.',
-                'h1' => htmlspecialchars($topic->topic) . ' Questions',
-                'keywords' => htmlspecialchars($topic->topic) . ' questions, nda ' . strtolower($topic->topic) . ', nda qbank',
-                'name' => htmlspecialchars($topic->topic),
-                'slug' => 'nda-question-bank'
-            ];
-
-            return view('qbank.topic', compact('topic', 'chapter', 'course', 'questions', 'siloData'));
-        } catch (\Exception $e) {
-            abort(500, 'Database error: ' . $e->getMessage());
         }
+
+        $canonicalUrl = url("/nda-question-bank/{$courseSlug}/{$chapterSlug}/{$topicSlug}");
+
+        $siloData = [
+            'title' => htmlspecialchars($topic->topic) . ' Practice Questions - NDA ' . htmlspecialchars($course->name ?? 'GAT') . ' Question Bank',
+            'meta_description' => 'Practice 10+ authentic exam questions for ' . htmlspecialchars($topic->topic) . ' under NDA ' . htmlspecialchars($course->name ?? 'GAT') . '. View detailed explanations and step-by-step solutions.',
+            'h1' => htmlspecialchars($topic->topic) . ' Questions',
+            'keywords' => htmlspecialchars($topic->topic) . ' questions, nda ' . strtolower($topic->topic) . ', nda qbank',
+            'name' => htmlspecialchars($topic->topic),
+            'slug' => 'nda-question-bank',
+            'canonical' => $canonicalUrl
+        ];
+
+        return view('qbank.topic', compact('topic', 'chapter', 'course', 'questions', 'siloData', 'totalQuestions', 'courseSlug', 'chapterSlug', 'topicSlug'));
     }
 }

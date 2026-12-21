@@ -112,6 +112,79 @@
     .article-body li {
         margin-bottom: 10px;
     }
+    .article-body a {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--accent-gold);
+        text-underline-offset: 3px;
+        transition: all 0.2s ease-in-out;
+    }
+    .article-body a:hover {
+        color: var(--accent-gold-dark, #b45309);
+        text-decoration-color: var(--primary-color);
+    }
+    .article-body .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 25px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .article-body table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        background: var(--white);
+        border: 1px solid #e2e8f0;
+    }
+    .article-body th {
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 12px 14px;
+        text-align: left;
+        font-weight: 700;
+        border: 1px solid #cbd5e1;
+    }
+    .article-body td {
+        padding: 12px 14px;
+        border: 1px solid #e2e8f0;
+        vertical-align: top;
+        color: #334155;
+    }
+    .article-body tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+    .callout-box {
+        background: var(--bg-light);
+        border-left: 4px solid var(--accent-gold);
+        padding: 20px 24px;
+        border-radius: 6px;
+        margin: 25px 0;
+    }
+    .callout-box.info {
+        background: #f0fdf4;
+        border-left-color: #10b981;
+    }
+    .callout-box.warning {
+        background: #fffbeb;
+        border-left-color: #f59e0b;
+    }
+    .callout-box h4 {
+        margin-bottom: 8px;
+        color: var(--primary-color);
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+    .formula-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid var(--primary-color);
+        padding: 16px 20px;
+        border-radius: 6px;
+        margin: 20px 0;
+    }
     .right-sidebar-card {
         background: var(--white);
         border: 1px solid #edf2f7;

@@ -33,16 +33,16 @@ return [
 
         'senaprep_backend' => [
             'driver' => 'mysql',
-            'host' => '173.212.213.153',
-            'port' => '3306',
-            'database' => 'sena_senaprep',
-            'username' => 'sena_senaprep_admin',
-            'password' => 'Rammandir@2021',
+            'host' => env('SENAPREP_DB_HOST', '127.0.0.1'),
+            'port' => env('SENAPREP_DB_PORT', '3306'),
+            'database' => env('SENAPREP_DB_DATABASE', 'sena_senaprep'),
+            'username' => env('SENAPREP_DB_USERNAME', 'sena_senaprep_admin'),
+            'password' => env('SENAPREP_DB_PASSWORD', 'sena6#prep2026'),
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
             'prefix' => '',
             'prefix_indexes' => true,
-            'strict' => true,
+            'strict' => false,
             'engine' => null,
         ],
 

@@ -62,7 +62,7 @@ return [
         'h1' => 'SenaPrep - The Ultimate NDA Preparation App',
         'sidebar_links' => ['best-nda-app', 'nda-exam-app', 'nda-mock-test', 'nda-notes'],
         'content_html' => '
-            <p>SenaPrep is designed from the ground up to be the most comprehensive and high-yield mobile preparation app for the NDA examination. Developed by Boxinall Softech Pvt Ltd, the app features an intuitive learning interface that adapts to your learning pace and targets your weak areas.</p>
+            <p>SenaPrep is designed from the ground up to be the most comprehensive and high-yield mobile preparation app for the NDA examination. Developed by the SenaPrep team, the app features an intuitive learning interface that adapts to your learning pace and targets your weak areas.</p>
             
             <h2>Key App Features</h2>
             <ul>

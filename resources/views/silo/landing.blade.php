@@ -157,6 +157,8 @@
                     </ul>
                 </div>
                 
+                @include('partials.current_affairs_widget')
+
                 <div class="sidebar-card" style="margin-top: 20px; background: linear-gradient(135deg, var(--primary-color) 0%, #1a365d 100%); color: var(--white); border: none;">
                     <h3 style="color: var(--accent-gold); border-color: var(--accent-gold);">Practice Offline</h3>
                     <p style="font-size: 0.85rem; color: #cbd5e0; margin-bottom: 15px; line-height: 1.6;">Practice 10,000+ chapter-wise questions, attempt full mock tests, and get real-time analytical reports on the SenaPrep App.</p>
@@ -172,6 +174,56 @@
                         Welcome to the SenaPrep directory for <strong>{{ $siloData['name'] }}</strong>. Explore topper-recommended study guides, solved test papers, and in-depth syllabus reviews specifically structured for UPSC NDA candidates.
                     </p>
                 </div>
+                
+                <!-- Chapter-wise Question Bank Topics Section -->
+                @if(isset($siloChapters) && count($siloChapters) > 0)
+                    <div style="margin-top: 30px; margin-bottom: 40px;">
+                        <h2 style="color: var(--primary-color); font-weight: 800; font-size: 1.5rem; border-bottom: 2px solid var(--accent-gold); padding-bottom: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-layer-group" style="color: var(--primary-color);"></i> {{ $siloData['name'] }} Chapters &amp; Question Bank
+                        </h2>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px;">
+                            Click on any topic below to attempt live practice questions, view step-by-step solutions, and master {{ $siloData['name'] }} for UPSC NDA 2026.
+                        </p>
+
+                        <div class="article-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                            @foreach($siloChapters as $chapter)
+                                @php
+                                    $chapTopics = $siloTopics->get($chapter->id) ?? collect();
+                                    $courseObj = isset($courses) ? $courses->firstWhere('id', $chapter->course_id) : null;
+                                    $courseName = $courseObj ? $courseObj->name : 'NDA';
+                                @endphp
+                                <div class="article-card" style="padding: 22px; border-radius: 10px; background: var(--white); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between;">
+                                    <div>
+                                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+                                            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--primary-color); margin: 0; display: flex; align-items: center; gap: 8px;">
+                                                <i class="fas fa-book-open" style="font-size: 0.95rem; color: var(--primary-color);"></i>
+                                                {{ $chapter->name }}
+                                            </h3>
+                                            <span class="badge" style="background: var(--accent-gold); color: var(--primary-color); font-weight: 700; font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; white-space: nowrap;">
+                                                {{ count($chapTopics) }} Topics
+                                            </span>
+                                        </div>
+
+                                        @if(count($chapTopics) > 0)
+                                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                                @foreach($chapTopics as $topic)
+                                                    <li style="margin-bottom: 8px;">
+                                                        <a href="{{ Route::has('qbank.seo_topic') ? route('qbank.seo_topic', ['courseSlug' => \Illuminate\Support\Str::slug($courseName), 'chapterSlug' => \Illuminate\Support\Str::slug($chapter->name), 'topicSlug' => \Illuminate\Support\Str::slug($topic->topic)]) : url('/nda-question-bank/' . $topic->id) }}" style="color: #334155; font-size: 0.88rem; text-decoration: none; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; transition: all 0.2s;" onmouseover="this.style.color='var(--primary-color)'; this.style.paddingLeft='4px';" onmouseout="this.style.color='#334155'; this.style.paddingLeft='0';">
+                                                            <i class="fas fa-chevron-right" style="font-size: 0.65rem; color: var(--accent-gold); margin-top: 4px;"></i>
+                                                            <span>{{ $topic->topic }}</span>
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @else
+                                            <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin: 0;">Chapter overview available in Question Bank.</p>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
                 
                 <!-- Pillar Articles -->
                 @if(!empty($siloData['pillars']))
